@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我比你更了解你 - 职业测试平台</title>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #7c9a26;
+    --primary-hover: #6a8420;
+    --secondary-color: #a8c756;
+    --background-color: #f5f7e6;
+    --text-color: #2c3e50;
+    --light-text: #7f8c8d;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --border-radius: 12px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #e8f3d6 0%, #f5f7e6 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+#app {
+    width: 100%;
+    max-width: 900px;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.container {
+    width: 100%;
+}
+
+.card {
+    background: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    padding: 40px;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: 32px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: var(--light-text);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-card {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #e0e6d8;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(124, 154, 38, 0.1);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 16px;
+    background: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn-secondary:hover {
+    background: var(--background-color);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.test-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.test-option {
+    background: var(--background-color);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.test-option:hover {
+    background: var(--white);
+    border-color: var(--primary-color);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.test-option h3 {
+    color: var(--primary-color);
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.test-option p {
+    color: var(--light-text);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+}
+
+.test-card {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.test-header {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.back-btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.test-header h2 {
+    color: var(--primary-color);
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: var(--background-color);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary-color);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+#question-counter {
+    text-align: center;
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.question-container {
+    margin: 30px 0;
+    padding: 25px;
+    background: var(--background-color);
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.question-text {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+.no-refund-notice {
+    font-size: 12px;
+    color: #e74c3c;
+    text-align: right;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.options-container {
+    margin: 30px 0;
+}
+
+.option-btn {
+    width: 100%;
+    padding: 18px 24px;
+    margin-bottom: 12px;
+    background: var(--white);
+    border: 2px solid #e0e6d8;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.option-btn:hover {
+    border-color: var(--primary-color);
+    background: var(--background-color);
+}
+
+.option-btn.selected {
+    background: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.option-btn .option-label {
+    width: 32px;
+    height: 32px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.option-btn.selected .option-label {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.test-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.test-buttons button {
+    flex: 1;
+}
+
+.report-card {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.report-content {
+    margin: 30px 0;
+    padding: 30px;
+    background: var(--background-color);
+    border-radius: 12px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.screenshot-notice {
+    background: #ff6b6b;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.report-section {
+    margin-bottom: 30px;
+}
+
+.report-section h3 {
+    color: var(--primary-color);
+    font-size: 22px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.report-section p {
+    line-height: 1.8;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.report-result {
+    background: var(--white);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.report-result .result-type {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.report-result .result-description {
+    color: var(--light-text);
+    line-height: 1.6;
+}
+
+.report-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.report-actions button {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .title {
+        font-size: 24px;
+    }
+
+    .test-options {
+        grid-template-columns: 1fr;
+    }
+
+    .question-text {
+        font-size: 18px;
+    }
+
+    .option-btn {
+        padding: 15px 20px;
+        font-size: 15px;
+    }
+
+    .report-actions {
+        flex-direction: column;
+    }
+}
+
+.report-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.report-content::-webkit-scrollbar-track {
+    background: var(--background-color);
+    border-radius: 4px;
+}
+
+.report-content::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}
+
+.report-content::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- 登录页面 -->
+        <div id="login-page" class="page active">
+            <div class="container">
+                <div class="card login-card">
+                    <h1 class="title">我比你更了解你</h1>
+                    <p class="subtitle">专业的职业性格测试，发现真实的自己</p>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="phone">手机号码</label>
+                            <input type="tel" id="phone" name="phone" placeholder="请输入手机号码" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="nickname">昵称</label>
+                            <input type="text" id="nickname" name="nickname" placeholder="请输入昵称" required>
+                        </div>
+                        <button type="submit" class="btn-primary">开始测试</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测试选择页面 -->
+        <div id="test-select-page" class="page">
+            <div class="container">
+                <div class="card">
+                    <h1 class="title">选择测试</h1>
+                    <p class="subtitle">请选择您想进行的测试</p>
+                    <div class="test-options">
+                        <button class="test-option" data-test="holland">
+                            <h3>霍兰德职业兴趣测试</h3>
+                            <p>60题 · 约5-8分钟</p>
+                            <p>了解您的职业兴趣类型</p>
+                        </button>
+                        <button class="test-option" data-test="enneagram">
+                            <h3>九型人格测试</h3>
+                            <p>36题 · 约4-6分钟</p>
+                            <p>探索您的人格类型</p>
+                        </button>
+                        <button class="test-option" data-test="bigfive">
+                            <h3>大五人格测试</h3>
+                            <p>60题 · 约6-10分钟</p>
+                            <p>深入了解您的性格特质</p>
+                        </button>
+                        <button class="test-option" data-test="all">
+                            <h3>综合测试</h3>
+                            <p>156题 · 约15-20分钟</p>
+                            <p>完成所有测试，获得综合报告</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 测试页面 -->
+        <div id="test-page" class="page">
+            <div class="container">
+                <div class="card test-card">
+                    <div class="test-header">
+                        <button id="back-to-select" class="back-btn">← 返回</button>
+                        <h2 id="test-title"></h2>
+                        <div class="progress-bar">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                        <p id="question-counter">题目 1 / 60</p>
+                    </div>
+                    <div class="question-container">
+                        <p id="question-text" class="question-text"></p>
+                        <p class="no-refund-notice">中途退出测试无法退款</p>
+                    </div>
+                    <div id="options-container" class="options-container">
+                    </div>
+                    <div class="test-buttons">
+                        <button id="prev-btn" class="btn-secondary" disabled>上一题</button>
+                        <button id="next-btn" class="btn-primary">下一题</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 报告页面 -->
+        <div id="report-page" class="page">
+            <div class="container">
+                <div class="card report-card">
+                    <h1 class="title">测试报告</h1>
+                    <p class="subtitle">您已完成测试，以下是您的报告</p>
+                    <div id="report-content" class="report-content">
+                    </div>
+                    <div class="report-actions">
+                        <button id="back-home" class="btn-primary">返回主页</button>
+                        <button id="restart-btn" class="btn-secondary">重新测试</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+// 测试题目数据
+
+// 霍兰德职业兴趣测试题目
+const hollandQuestions = [
+    { id: 1, type: 'R', question: '修理电器或机械装置', dimension: '现实型' },
+    { id: 2, type: 'I', question: '研究科学原理或探索未知', dimension: '研究型' },
+    { id: 3, type: 'A', question: '进行艺术创作或表演', dimension: '艺术型' },
+    { id: 4, type: 'S', question: '帮助他人解决困难', dimension: '社会型' },
+    { id: 5, type: 'E', question: '领导团队或管理项目', dimension: '企业型' },
+    { id: 6, type: 'C', question: '整理数据或制定计划', dimension: '传统型' },
+    { id: 7, type: 'R', question: '操作机器或工具', dimension: '现实型' },
+    { id: 8, type: 'I', question: '阅读科学类书籍或文章', dimension: '研究型' },
+    { id: 9, type: 'A', question: '参观艺术展览或博物馆', dimension: '艺术型' },
+    { id: 10, type: 'S', question: '倾听他人的烦恼并提供建议', dimension: '社会型' },
+    { id: 11, type: 'E', question: '参与销售或营销活动', dimension: '企业型' },
+    { id: 12, type: 'C', question: '记录详细的财务数据', dimension: '传统型' },
+    { id: 13, type: 'R', question: '进行户外体力活动', dimension: '现实型' },
+    { id: 14, type: 'I', question: '解决复杂的数学或逻辑问题', dimension: '研究型' },
+    { id: 15, type: 'A', question: '设计服装或装饰品', dimension: '艺术型' },
+    { id: 16, type: 'S', question: '教授他人知识或技能', dimension: '社会型' },
+    { id: 17, type: 'E', question: '发表演讲或公开演讲', dimension: '企业型' },
+    { id: 18, type: 'C', question: '按照既定流程完成任务', dimension: '传统型' },
+    { id: 19, type: 'R', question: '使用显微镜等精密仪器', dimension: '现实型' },
+    { id: 20, type: 'I', question: '分析数据或信息', dimension: '研究型' },
+    { id: 21, type: 'A', question: '写作或创作文学作品', dimension: '艺术型' },
+    { id: 22, type: 'S', question: '照顾病人或老人', dimension: '社会型' },
+    { id: 23, type: 'E', question: '谈判或协商商业交易', dimension: '企业型' },
+    { id: 24, type: 'C', question: '整理档案或文件', dimension: '传统型' },
+    { id: 25, type: 'R', question: '学习焊接或木工技能', dimension: '现实型' },
+    { id: 26, type: 'I', question: '研究历史或文化', dimension: '研究型' },
+    { id: 27, type: 'A', question: '摄影或摄像', dimension: '艺术型' },
+    { id: 28, type: 'S', question: '志愿者活动', dimension: '社会型' },
+    { id: 29, type: 'E', question: '创业或经营生意', dimension: '企业型' },
+    { id: 30, type: 'C', question: '管理库存或物资', dimension: '传统型' },
+    { id: 31, type: 'R', question: '驾驶车辆或船舶', dimension: '现实型' },
+    { id: 32, type: 'I', question: '进行实验或调查研究', dimension: '研究型' },
+    { id: 33, type: 'A', question: '音乐演奏或作曲', dimension: '艺术型' },
+    { id: 34, type: 'S', question: '组织团队活动', dimension: '社会型' },
+    { id: 35, type: 'E', question: '制定战略或决策', dimension: '企业型' },
+    { id: 36, type: 'C', question: '制定日程或时间表', dimension: '传统型' },
+    { id: 37, type: 'R', question: '种植或园艺工作', dimension: '现实型' },
+    { id: 38, type: 'I', question: '学习新技术或编程', dimension: '研究型' },
+    { id: 39, type: 'A', question: '绘画或绘图', dimension: '艺术型' },
+    { id: 40, type: 'S', question: '心理咨询或辅导', dimension: '社会型' },
+    { id: 41, type: 'E', question: '推销产品或服务', dimension: '企业型' },
+    { id: 42, type: 'C', question: '记账或财务管理', dimension: '传统型' },
+    { id: 43, type: 'R', question: '维修汽车或机械', dimension: '现实型' },
+    { id: 44, type: 'I', question: '研究天文或地理', dimension: '研究型' },
+    { id: 45, type: 'A', question: '舞蹈或表演', dimension: '艺术型' },
+    { id: 46, type: 'S', question: '教育或培训工作', dimension: '社会型' },
+    { id: 47, type: 'E', question: '组织会议或活动', dimension: '企业型' },
+    { id: 48, type: 'C', question: '数据分析或统计', dimension: '传统型' },
+    { id: 49, type: 'R', question: '使用工具制作物品', dimension: '现实型' },
+    { id: 50, type: 'I', question: '阅读哲学或理论著作', dimension: '研究型' },
+    { id: 51, type: 'A', question: '装修或室内设计', dimension: '艺术型' },
+    { id: 52, type: 'S', question: '社区服务', dimension: '社会型' },
+    { id: 53, type: 'E', question: '管理团队或部门', dimension: '企业型' },
+    { id: 54, type: 'C', question: '检查工作质量', dimension: '传统型' },
+    { id: 55, type: 'R', question: '从事体育或运动', dimension: '现实型' },
+    { id: 56, type: 'I', question: '探索自然或科学现象', dimension: '研究型' },
+    { id: 57, type: 'A', question: '创意策划或广告', dimension: '艺术型' },
+    { id: 58, type: 'S', question: '提供客户服务', dimension: '社会型' },
+    { id: 59, type: 'E', question: '竞争或比赛', dimension: '企业型' },
+    { id: 60, type: 'C', question: '遵循规则和标准', dimension: '传统型' }
+];
+
+// 九型人格测试题目
+const enneagramQuestions = [
+    { id: 1, type: 1, question: '我追求完美，希望事情都做到最好' },
+    { id: 2, type: 2, question: '我乐于助人，喜欢帮助别人解决问题' },
+    { id: 3, type: 3, question: '我追求成功，希望在各方面都表现出色' },
+    { id: 4, type: 4, question: '我重视独特性，追求与众不同的感觉' },
+    { id: 5, type: 5, question: '我喜欢单独思考，不喜欢太多社交' },
+    { id: 6, type: 6, question: '我倾向于谨慎行事，对未知的恐惧较多' },
+    { id: 7, type: 7, question: '我追求快乐和刺激，不喜欢无聊和束缚' },
+    { id: 8, type: 8, question: '我追求掌控，喜欢主导和影响他人' },
+    { id: 9, type: 9, question: '我倾向于避免冲突，追求和谐和稳定' },
+    { id: 10, type: 1, question: '我对错误和失误感到不安' },
+    { id: 11, type: 2, question: '我经常关心他人的需求和感受' },
+    { id: 12, type: 3, question: '我努力在他人面前展现最好的自己' },
+    { id: 13, type: 4, question: '我经常感到自己与众不同' },
+    { id: 14, type: 5, question: '我需要私人空间和时间来思考' },
+    { id: 15, type: 6, question: '我经常担心未来的不确定性' },
+    { id: 16, type: 7, question: '我喜欢尝试新鲜事物和体验' },
+    { id: 17, type: 8, question: '我讨厌被控制，喜欢自主决策' },
+    { id: 18, type: 9, question: '我倾向于顺从他人，避免冲突' },
+    { id: 19, type: 1, question: '我对细节和规则很在意' },
+    { id: 20, type: 2, question: '我经常忽略自己的需求来帮助他人' },
+    { id: 21, type: 3, question: '我追求效率和成果' },
+    { id: 22, type: 4, question: '我的情绪起伏较大' },
+    { id: 23, type: 5, question: '我更愿意观察而不是参与' },
+    { id: 24, type: 6, question: '我对权威和制度持怀疑态度' },
+    { id: 25, type: 7, question: '我不喜欢承诺，害怕失去自由' },
+    { id: 26, type: 8, question: '我直率坦白，不怕表达不满' },
+    { id: 27, type: 9, question: '我经常拖延重要的事情' },
+    { id: 28, type: 1, question: '我对批评比较敏感' },
+    { id: 29, type: 2, question: '我通过帮助他人来获得认可' },
+    { id: 30, type: 3, question: '我在乎他人对我的看法' },
+    { id: 31, type: 4, question: '我经常感到孤独和被误解' },
+    { id: 32, type: 5, question: '我倾向于独立解决问题' },
+    { id: 33, type: 6, question: '我寻求他人的支持和指导' },
+    { id: 34, type: 7, question: '我乐观开朗，对未来充满希望' },
+    { id: 35, type: 8, question: '我保护弱者，对抗不公' },
+    { id: 36, type: 9, question: '我容易分心，难以集中注意力' }
+];
+
+// 大五人格测试题目
+const bigFiveQuestions = [
+    { id: 1, factor: 'E', question: '我通常是聚会的焦点' },
+    { id: 2, factor: 'A', question: '我相信他人是诚实的' },
+    { id: 3, factor: 'C', question: '我做事仔细认真' },
+    { id: 4, factor: 'N', question: '我经常感到紧张' },
+    { id: 5, factor: 'O', question: '我有丰富的想象力' },
+    { id: 6, factor: 'E', question: '我主动与人交谈' },
+    { id: 7, factor: 'A', question: '我关心他人的感受' },
+    { id: 8, factor: 'C', question: '我善于计划和安排' },
+    { id: 9, factor: 'N', question: '我容易产生情绪波动' },
+    { id: 10, factor: 'O', question: '我对艺术和美有很高的欣赏能力' },
+    { id: 11, factor: 'E', question: '我喜欢社交活动' },
+    { id: 12, factor: 'A', question: '我愿意帮助他人' },
+    { id: 13, factor: 'C', question: '我按计划完成工作' },
+    { id: 14, factor: 'N', question: '我经常焦虑' },
+    { id: 15, factor: 'O', question: '我追求新鲜体验' },
+    { id: 16, factor: 'E', question: '我在人群中感到自在' },
+    { id: 17, factor: 'A', question: '我尊重他人的意见' },
+    { id: 18, factor: 'C', question: '我注重细节' },
+    { id: 19, factor: 'N', question: '我容易受到批评的影响' },
+    { id: 20, factor: 'O', question: '我喜欢思考复杂的问题' },
+    { id: 21, factor: 'E', question: '我精力充沛' },
+    { id: 22, factor: 'A', question: '我善解人意' },
+    { id: 23, factor: 'C', question: '我做事有条理' },
+    { id: 24, factor: 'N', question: '我经常担忧' },
+    { id: 25, factor: 'O', question: '我喜欢学习新知识' },
+    { id: 26, factor: 'E', question: '我喜欢成为关注的中心' },
+    { id: 27, factor: 'A', question: '我原谅他人的过失' },
+    { id: 28, factor: 'C', question: '我能够持续专注任务' },
+    { id: 29, factor: 'N', question: '我容易感到沮丧' },
+    { id: 30, factor: 'O', question: '我有很多兴趣爱好' },
+    { id: 31, factor: 'E', question: '我喜欢与人交流' },
+    { id: 32, factor: 'A', question: '我信任他人' },
+    { id: 33, factor: 'C', question: '我能够控制冲动' },
+    { id: 34, factor: 'N', question: '我经常感到不安' },
+    { id: 35, factor: 'O', question: '我追求自我提升' },
+    { id: 36, factor: 'E', question: '我喜欢冒险' },
+    { id: 37, factor: 'A', question: '我乐于合作' },
+    { id: 38, factor: 'C', question: '我做事有始有终' },
+    { id: 39, factor: 'N', question: '我容易情绪失控' },
+    { id: 40, factor: 'O', question: '我对抽象概念感兴趣' },
+    { id: 41, factor: 'E', question: '我喜欢热闹的环境' },
+    { id: 42, factor: 'A', question: '我考虑他人的需要' },
+    { id: 43, factor: 'C', question: '我遵守规则和制度' },
+    { id: 44, factor: 'N', question: '我对压力敏感' },
+    { id: 45, factor: 'O', question: '我有自己的独特见解' },
+    { id: 46, factor: 'E', question: '我享受与他人的互动' },
+    { id: 47, factor: 'A', question: '我避免与他人发生冲突' },
+    { id: 48, factor: 'C', question: '我设定明确的目标' },
+    { id: 49, factor: 'N', question: '我容易感到自卑' },
+    { id: 50, factor: 'O', question: '我欣赏创新和创造力' },
+    { id: 51, factor: 'E', question: '我表达情感外露' },
+    { id: 52, factor: 'A', question: '我乐于助人' },
+    { id: 53, factor: 'C', question: '我注意时间管理' },
+    { id: 54, factor: 'N', question: '我经常怀疑自己' },
+    { id: 55, factor: 'O', question: '我喜欢探索未知领域' },
+    { id: 56, factor: 'E', question: '我喜欢领导角色' },
+    { id: 57, factor: 'A', question: '我对他人有同情心' },
+    { id: 58, factor: 'C', question: '我追求准确性' },
+    { id: 59, factor: 'N', question: '我容易感到孤独' },
+    { id: 60, factor: 'O', question: '我有丰富的内心世界' }
+];
+
+// 测试选项
+const options = [
+    { value: 1, label: '完全不符合' },
+    { value: 2, label: '不太符合' },
+    { value: 3, label: '一般' },
+    { value: 4, label: '比较符合' },
+    { value: 5, label: '完全符合' }
+];
+
+// 霍兰德结果解读
+const hollandResults = {
+    R: { name: '现实型', description: '擅长操作机器、工具和设备，喜欢与物体打交道，喜欢户外活动和体力劳动。适合的职业：工程师、技工、飞行员、厨师等。' },
+    I: { name: '研究型', description: '喜欢研究和分析，追求知识，善于思考和解决问题。适合的职业：科学家、研究员、分析师、程序员等。' },
+    A: { name: '艺术型', description: '具有艺术天赋和创造力，喜欢自由和自我表达，追求美和创新。适合的职业：艺术家、设计师、作家、音乐家等。' },
+    S: { name: '社会型', description: '喜欢与人交往，关心他人，善于沟通和帮助他人。适合的职业：教师、咨询师、社工、医生等。' },
+    E: { name: '企业型', description: '善于领导和影响他人，喜欢竞争和挑战，追求成功和成就。适合的职业：企业家、管理者、销售、律师等。' },
+    C: { name: '传统型', description: '注重秩序和细节，喜欢按计划办事，做事认真负责。适合的职业：会计师、秘书、行政、银行职员等。' }
+};
+
+// 九型人格结果解读
+const enneagramResults = {
+    1: { name: '完美主义者', description: '追求完美，有很强的责任感，注重细节，害怕犯错。追求秩序和规则，希望一切都能做到最好。' },
+    2: { name: '助人者', description: '关心他人，乐于助人，善于理解他人的需求。通过帮助他人获得认同感，有时会忽略自己的需求。' },
+    3: { name: '成就者', description: '追求成功和认可，有强烈的成就动机。注重效率和结果，在他人面前展现最好的自己。' },
+    4: { name: '艺术家', description: '追求独特性，情感丰富，重视个人感受。有很强的创造力，但容易感到孤独和被误解。' },
+    5: { name: '观察者', description: '喜欢独立思考，追求知识和理解。需要私人空间，不喜欢过多的社交互动，善于分析。' },
+    6: { name: '忠诚者', description: '追求安全感，对权威持怀疑态度。谨慎行事，容易担忧未来，寻求他人的支持和指导。' },
+    7: { name: '活跃者', description: '追求快乐和刺激，喜欢新鲜体验。乐观开朗，讨厌无聊和束缚，但也容易逃避痛苦。' },
+    8: { name: '挑战者', description: '追求掌控和权力，喜欢主导。直率坦白，保护弱者，讨厌被控制，自主性强。' },
+    9: { name: '和平者', description: '追求和谐与稳定，避免冲突。随和友善，但有时会拖延，难以做决定和表达自己的需求。' }
+};
+
+// 大五人格结果解读
+const bigFiveResults = {
+    E: { name: '外向性', description: '外向的人喜欢社交活动，精力充沛，善于与人交往。内向的人更喜欢独处，注重内心的思考。' },
+    A: { name: '宜人性', description: '宜人性高的人乐于助人，信任他人，富有同情心。宜人性低的人更注重自己的利益，可能更直接。' },
+    C: { name: '尽责性', description: '尽责性高的人做事有条理，认真负责，善于计划。尽责性低的人更随性，可能缺乏自律。' },
+    N: { name: '神经质', description: '神经质高的人情绪波动大，容易焦虑和担忧。神经质低的人情绪稳定，更能应对压力。' },
+    O: { name: '开放性', description: '开放性高的人富有想象力和创造力，喜欢新鲜体验。开放性低的人更保守，喜欢熟悉的事物。' }
+};
+
+// 应用程序逻辑
+class TestApp {
+    constructor() {
+        this.currentUser = null;
+        this.currentTest = null;
+        this.currentQuestionIndex = 0;
+        this.answers = {};
+        this.testResults = {};
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadFromStorage();
+    }
+
+    bindEvents() {
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.handleLogin();
+        });
+
+        document.querySelectorAll('.test-option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const testType = btn.dataset.test;
+                this.startTest(testType);
+            });
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            this.prevQuestion();
+        });
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            this.nextQuestion();
+        });
+
+        document.getElementById('back-to-select').addEventListener('click', () => {
+            this.backToSelect();
+        });
+
+        document.getElementById('back-home').addEventListener('click', () => {
+            this.backToHome();
+        });
+
+        document.getElementById('restart-btn').addEventListener('click', () => {
+            this.restartTest();
+        });
+    }
+
+    showPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.getElementById(pageId).classList.add('active');
+    }
+
+    handleLogin() {
+        const phone = document.getElementById('phone').value;
+        const nickname = document.getElementById('nickname').value;
+
+        if (!/^1[3-9]\d{9}$/.test(phone)) {
+            alert('请输入正确的手机号码');
+            return;
+        }
+
+        if (nickname.trim().length < 2) {
+            alert('昵称至少需要2个字符');
+            return;
+        }
+
+        this.currentUser = { phone, nickname, paid: true };
+        this.saveToStorage();
+        this.showPage('test-select-page');
+    }
+
+    startTest(testType) {
+        this.currentTest = testType;
+        this.currentQuestionIndex = 0;
+        this.answers = {};
+
+        let questions, title;
+
+        if (testType === 'holland') {
+            questions = hollandQuestions;
+            title = '霍兰德职业兴趣测试';
+        } else if (testType === 'enneagram') {
+            questions = enneagramQuestions;
+            title = '九型人格测试';
+        } else if (testType === 'bigfive') {
+            questions = bigFiveQuestions;
+            title = '大五人格测试';
+        } else if (testType === 'all') {
+            questions = [...hollandQuestions, ...enneagramQuestions, ...bigFiveQuestions];
+            title = '综合测试';
+        }
+
+        this.currentQuestions = questions;
+        this.currentTitle = title;
+
+        document.getElementById('test-title').textContent = title;
+        this.showPage('test-page');
+        this.renderQuestion();
+    }
+
+    renderQuestion() {
+        const question = this.currentQuestions[this.currentQuestionIndex];
+        const total = this.currentQuestions.length;
+
+        document.getElementById('question-counter').textContent = `题目 ${this.currentQuestionIndex + 1} / ${total}`;
+        document.getElementById('question-text').textContent = question.question;
+
+        const progressPercent = ((this.currentQuestionIndex + 1) / total) * 100;
+        document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+
+        const optionsContainer = document.getElementById('options-container');
+        optionsContainer.innerHTML = '';
+
+        options.forEach((option, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            if (this.answers[question.id] === option.value) {
+                btn.classList.add('selected');
+            }
+
+            const labels = ['A', 'B', 'C', 'D', 'E'];
+            btn.innerHTML = `
+                <span class="option-label">${labels[index]}</span>
+                <span>${option.label}</span>
+            `;
+
+            btn.addEventListener('click', () => {
+                this.selectOption(question.id, option.value);
+            });
+
+            optionsContainer.appendChild(btn);
+        });
+
+        document.getElementById('prev-btn').disabled = this.currentQuestionIndex === 0;
+        
+        const nextBtn = document.getElementById('next-btn');
+        if (this.currentQuestionIndex === total - 1) {
+            nextBtn.textContent = '完成测试';
+        } else {
+            nextBtn.textContent = '下一题';
+        }
+    }
+
+    selectOption(questionId, value) {
+        this.answers[questionId] = value;
+
+        document.querySelectorAll('.option-btn').forEach((btn, index) => {
+            if (options[index].value === value) {
+                btn.classList.add('selected');
+            } else {
+                btn.classList.remove('selected');
+            }
+        });
+    }
+
+    nextQuestion() {
+        const question = this.currentQuestions[this.currentQuestionIndex];
+        
+        if (!this.answers[question.id]) {
+            alert('请先选择一个选项');
+            return;
+        }
+
+        if (this.currentQuestionIndex < this.currentQuestions.length - 1) {
+            this.currentQuestionIndex++;
+            this.renderQuestion();
+        } else {
+            this.finishTest();
+        }
+    }
+
+    prevQuestion() {
+        if (this.currentQuestionIndex > 0) {
+            this.currentQuestionIndex--;
+            this.renderQuestion();
+        }
+    }
+
+    finishTest() {
+        const results = this.calculateResults();
+        this.testResults = results;
+        this.renderReport();
+        this.showPage('report-page');
+    }
+
+    calculateResults() {
+        const results = {};
+
+        if (this.currentTest === 'holland' || this.currentTest === 'all') {
+            results.holland = this.calculateHolland();
+        }
+
+        if (this.currentTest === 'enneagram' || this.currentTest === 'all') {
+            results.enneagram = this.calculateEnneagram();
+        }
+
+        if (this.currentTest === 'bigfive' || this.currentTest === 'all') {
+            results.bigfive = this.calculateBigFive();
+        }
+
+        return results;
+    }
+
+    calculateHolland() {
+        const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+        hollandQuestions.forEach(q => {
+            if (this.answers[q.id]) {
+                scores[q.type] += this.answers[q.id];
+            }
+        });
+
+        const maxScore = Math.max(...Object.values(scores));
+        const topTypes = Object.entries(scores)
+            .filter(([_, score]) => score === maxScore)
+            .map(([type, _]) => type);
+
+        return {
+            scores,
+            primaryType: topTypes[0],
+            allResults: Object.entries(scores)
+                .sort((a, b) => b[1] - a[1])
+                .map(([type, score]) => ({
+                    type,
+                    ...hollandResults[type],
+                    score
+                }))
+        };
+    }
+
+    calculateEnneagram() {
+        const scores = {};
+        for (let i = 1; i <= 9; i++) {
+            scores[i] = 0;
+        }
+
+        enneagramQuestions.forEach(q => {
+            if (this.answers[q.id]) {
+                scores[q.type] += this.answers[q.id];
+            }
+        });
+
+        const maxScore = Math.max(...Object.values(scores));
+        const topType = Object.entries(scores).find(([_, score]) => score === maxScore)[0];
+
+        return {
+            scores,
+            primaryType: parseInt(topType),
+            result: enneagramResults[topType]
+        };
+    }
+
+    calculateBigFive() {
+        const scores = { E: 0, A: 0, C: 0, N: 0, O: 0 };
+        const counts = { E: 0, A: 0, C: 0, N: 0, O: 0 };
+
+        bigFiveQuestions.forEach(q => {
+            if (this.answers[q.id]) {
+                scores[q.factor] += this.answers[q.id];
+                counts[q.factor]++;
+            }
+        });
+
+        const avgScores = {};
+        Object.keys(scores).forEach(factor => {
+            if (counts[factor] > 0) {
+                avgScores[factor] = (scores[factor] / counts[factor]).toFixed(2);
+            }
+        });
+
+        return {
+            scores,
+            avgScores,
+            results: Object.entries(avgScores).map(([factor, score]) => ({
+                factor,
+                ...bigFiveResults[factor],
+                score: parseFloat(score)
+            }))
+        };
+    }
+
+    renderReport() {
+        const container = document.getElementById('report-content');
+        container.innerHTML = '';
+
+        const screenshotNotice = document.createElement('div');
+        screenshotNotice.className = 'screenshot-notice';
+        screenshotNotice.innerHTML = '⚠️ 请截图保存';
+        container.appendChild(screenshotNotice);
+
+        const userInfo = document.createElement('div');
+        userInfo.className = 'report-result';
+        userInfo.innerHTML = `
+            <p><strong>姓名：</strong>${this.currentUser.nickname}</p>
+            <p><strong>手机号：</strong>${this.currentUser.phone}</p>
+            <p><strong>测试时间：</strong>${new Date().toLocaleString()}</p>
+        `;
+        container.appendChild(userInfo);
+
+        if (this.testResults.holland) {
+            const section = document.createElement('div');
+            section.className = 'report-section';
+            section.innerHTML = `
+                <h3>霍兰德职业兴趣测试结果</h3>
+                <p>您的职业兴趣类型：<strong>${hollandResults[this.testResults.holland.primaryType].name}</strong></p>
+                <p>${hollandResults[this.testResults.holland.primaryType].description}</p>
+                <div class="report-result">
+                    <h4>各类型得分：</h4>
+                    ${this.testResults.holland.allResults.map(r => `
+                        <p><strong>${r.name}：</strong>${r.score}分</p>
+                        <p>${r.description}</p>
+                    `).join('')}
+                </div>
+            `;
+            container.appendChild(section);
+        }
+
+        if (this.testResults.enneagram) {
+            const section = document.createElement('div');
+            section.className = 'report-section';
+            section.innerHTML = `
+                <h3>九型人格测试结果</h3>
+                <p>您的人格类型：<strong>${this.testResults.enneagram.result.name}</strong></p>
+                <p>${this.testResults.enneagram.result.description}</p>
+            `;
+            container.appendChild(section);
+        }
+
+        if (this.testResults.bigfive) {
+            const section = document.createElement('div');
+            section.className = 'report-section';
+            section.innerHTML = `
+                <h3>大五人格测试结果</h3>
+                ${this.testResults.bigfive.results.map(r => `
+                    <div class="report-result">
+                        <div class="result-type">${r.name} (${r.score.toFixed(2)}分)</div>
+                        <div class="result-description">${r.description}</div>
+                    </div>
+                `).join('')}
+            `;
+            container.appendChild(section);
+        }
+
+        if (Object.keys(this.testResults).length > 1) {
+            const section = document.createElement('div');
+            section.className = 'report-section';
+            section.innerHTML = `
+                <h3>综合建议</h3>
+                <p>根据您的多项测试结果，我们为您总结了以下职业发展建议：</p>
+                <p>1. 结合您的职业兴趣类型，选择与${hollandResults[this.testResults.holland?.primaryType || 'I'].name}相关的职业方向。</p>
+                <p>2. 发扬您${this.testResults.enneagram?.result?.name || ''}的人格优势，在工作中发挥您的特长。</p>
+                <p>3. 关注您在大五人格测试中的各项指标，在适合的环境中发挥您的性格优势。</p>
+                <p>4. 持续学习和自我提升，在职业道路上不断成长。</p>
+            `;
+            container.appendChild(section);
+        }
+    }
+
+    backToSelect() {
+        this.currentTest = null;
+        this.currentQuestionIndex = 0;
+        this.answers = {};
+        this.testResults = {};
+        this.showPage('test-select-page');
+    }
+
+    backToHome() {
+        this.currentTest = null;
+        this.currentQuestionIndex = 0;
+        this.answers = {};
+        this.testResults = {};
+        this.showPage('test-select-page');
+    }
+
+    restartTest() {
+        this.currentTest = null;
+        this.currentQuestionIndex = 0;
+        this.answers = {};
+        this.testResults = {};
+        this.showPage('test-select-page');
+    }
+
+    saveToStorage() {
+        if (this.currentUser) {
+            localStorage.setItem('testApp_user', JSON.stringify(this.currentUser));
+        }
+    }
+
+    loadFromStorage() {
+        const saved = localStorage.getItem('testApp_user');
+        if (saved) {
+            this.currentUser = JSON.parse(saved);
+        }
+    }
+}
+
+// 初始化应用
+document.addEventListener('DOMContentLoaded', () => {
+    new TestApp();
+});
+    </script>
+</body>
+</html>
